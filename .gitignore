@@ -2,3 +2,5 @@ node_modules/
 _v1/
 .vscode/
 .vercel/
+
+.vercel
