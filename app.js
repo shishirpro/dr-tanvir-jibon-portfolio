@@ -77,7 +77,6 @@ const header = $('#site-header');
 const bar = $('.progress span');
 const fab = $('.fab');
 const navLinks = $$('#site-nav a');
-const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
 let lastY = 0;
 let ticking = false;
 
@@ -92,9 +91,6 @@ function onScroll() {
   fab.classList.toggle('is-visible', y > innerHeight * 0.8);
   lastY = y;
 
-  let current = null;
-  sections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s; });
-  navLinks.forEach((a) => a.classList.toggle('is-active', current && a.getAttribute('href') === `#${current.id}`));
 
   updateSteps();
   updateParallax();
@@ -184,6 +180,7 @@ addEventListener('keydown', (e) => {
   resize(); frame();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduced) frame(); }, 150); });
   const hero = $('.hero');
+  if (!hero) return;
   hero.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
   new IntersectionObserver(([e]) => {
@@ -379,6 +376,21 @@ function updateParallax() {
   });
 }
 
+/* ---------- lazy autoplay videos ---------- */
+(function videos() {
+  const vids = $$('video[data-auto]');
+  if (!vids.length) return;
+  const vio = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        if (!reduced) v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: '200px 0px' });
+  vids.forEach((v) => vio.observe(v));
+})();
+
 /* ---------- reviews: duplicate track for seamless loop ---------- */
 (function reviews() {
   const track = $('.review-track');
@@ -392,8 +404,8 @@ function updateParallax() {
 
 /* ---------- live chamber status (Asia/Dhaka) ---------- */
 (function liveStatus() {
-  const el = $('#live-status');
-  const text = $('.live-text', el);
+  const el = $('#live-status') || document.createElement('div');
+  const text = $('.live-text', el) || document.createElement('span');
   const names = { m: 'Monowara, Siddheswari', a: 'Aurora, Kakrail' };
   // day: 0 Sun ... 6 Sat. Hours in local Dhaka time.
   const sessions = [
@@ -424,7 +436,7 @@ function updateParallax() {
       const today = $(`.day[data-day="${day}"] .slot.${live.c}`);
       if (today) today.classList.add('is-live');
       const st = $(`.chamber-state[data-chamber="${live.c}"]`);
-      st.textContent = 'Open now'; st.classList.add('is-open');
+      if (st) { st.textContent = 'Open now'; st.classList.add('is-open'); }
       return;
     }
     // find next session
