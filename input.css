@@ -1,6 +1,7 @@
 /* Dr. Tanvir Jibon — "Neural" theme. Plain CSS, minified by the Tailwind CLI (npm run build). */
 
 :root {
+  color-scheme: dark;
   --bg: #070b16;
   --bg-2: #0c1324;
   --bg-3: #111a31;
@@ -24,6 +25,28 @@
   --f-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-serif: "Instrument Serif", Georgia, serif;
   --f-mono: "Geist Mono", ui-monospace, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8fbff;
+  --bg-2: #edf3fb;
+  --bg-3: #fff;
+  --paper: #f1f6fc;
+  --paper-2: #e5edf8;
+  --text: #14233e;
+  --muted: #465772;
+  --muted-d: #465772;
+  --line: rgb(20 35 62 / 0.16);
+  --line-d: var(--line);
+  --cyan: #006b61;
+  --indigo: #394cb3;
+  --violet: #6743a8;
+  --coral: #aa412c;
+  --gold: #855800;
+  --grad: linear-gradient(100deg, #006b61, #394cb3 55%, #6743a8);
+  --wash: linear-gradient(100deg, #a5eadd, #bfceff 55%, #decaff);
+  --success: #16723f;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -101,6 +124,15 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.02;
 .nav a.is-active { color: var(--ink); background: var(--text); }
 .header-cta { display: flex; align-items: center; gap: 10px; }
 .header-cta .btn { min-height: 44px; padding: 0 18px; font-size: 0.88rem; }
+.theme-toggle {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2);
+}
+.theme-toggle:hover { color: var(--cyan); border-color: var(--cyan); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle[aria-checked="true"] .theme-moon,
+.theme-toggle[aria-checked="false"] .theme-sun { display: none; }
+@media (width < 560px) { .header-inner, .header-cta { gap: 8px; } .brand { gap: 8px; } }
 .menu-toggle { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-content: center; gap: 6px; background: rgb(255 255 255 / 0.04); }
 .menu-toggle i { display: block; width: 18px; height: 1.6px; background: currentColor; transition: transform 0.4s var(--ease); }
 .menu-toggle[aria-expanded="true"] i:first-child { transform: translateY(3.8px) rotate(45deg); }
@@ -754,3 +786,93 @@ html, body { overflow-x: clip; }
   .page-title { font-size: clamp(2.3rem, 11vw, 3rem); }
   .explore-card { min-height: 0; padding: 22px; }
 }
+
+/* Light surfaces and contrast for components with fixed dark colors. */
+[data-theme="light"] .site-header { background: rgb(248 251 255 / 0.94); border-color: var(--line); }
+[data-theme="light"] .mobile-menu {
+  background: radial-gradient(120% 80% at 100% 0%, #dce4ff, transparent 60%), var(--bg);
+  overflow-y: auto;
+}
+[data-theme="light"] :is(.nav, .menu-toggle, .btn-ghost, .pill, .stage-tabs, .jump, .week, .review, .about-right .timeline) {
+  background: var(--bg-3);
+  border-color: var(--line);
+}
+[data-theme="light"] :is(.nav a.is-active, .phones a:hover, .jump:hover, .hotspot:hover span, .hotspot[aria-pressed="true"] span) {
+  background: var(--text);
+  color: #fff;
+}
+[data-theme="light"] :is(.btn-glow, .stage-tab[aria-selected="true"], .avatar, .explore-go, .theatre-badge i) {
+  background-image: var(--wash);
+}
+[data-theme="light"] ::selection,
+[data-theme="light"] :is(.skip, .step-num, .ops .mono) { color: #fff; }
+[data-theme="light"] :is(.step-num, .ops .mono) { background: var(--cyan); }
+[data-theme="light"] :is(.btn-ghost:hover, .theme-toggle:hover) { border-color: var(--cyan); }
+[data-theme="light"] .hero { background: radial-gradient(60% 65% at 75% 45%, #e3ebff, transparent 80%), var(--bg); }
+[data-theme="light"] .hero-canvas { opacity: 0.5; }
+[data-theme="light"] .cursor-glow { mix-blend-mode: multiply; }
+[data-theme="light"] .portrait { box-shadow: 0 28px 60px -28px rgb(20 35 62 / 0.45), 0 0 0 1px var(--line); }
+[data-theme="light"] :is(.chip, .theatre-badge) {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 32px -18px rgb(20 35 62 / 0.3);
+}
+[data-theme="light"] .scroll-cue { border-color: var(--line); }
+[data-theme="light"] .page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  width: 100%;
+  max-width: 1280px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(116px, 11vw, 156px) clamp(16px, 4vw, 48px) clamp(36px, 6vw, 76px);
+}
+[data-theme="light"] .page-hero-inner {
+  grid-area: 1 / 1;
+  padding-inline: 0;
+}
+[data-theme="light"] .page-hero-video {
+  grid-area: 1 / 2;
+  position: static;
+  z-index: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  transform: none;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+[data-theme="light"] .page-hero-shade { display: none; }
+[data-theme="light"] .page-title { font-size: clamp(2.5rem, 5vw, 4.75rem); }
+[data-theme="light"] .page-hero .lede { max-width: 29rem; color: var(--muted); }
+@media (width < 760px) {
+  [data-theme="light"] .page-hero { grid-template-columns: minmax(0, 1fr); padding-top: 104px; }
+  [data-theme="light"] .page-hero-video { grid-area: 2 / 1; aspect-ratio: 16 / 10; }
+  [data-theme="light"] .page-title { font-size: clamp(2.25rem, 10vw, 3.5rem); }
+}
+[data-theme="light"] :is(#treatments, #theatre, #visit) :is(.eyebrow, .link, .card-ico) { color: var(--cyan); }
+[data-theme="light"] :is(#treatments, #theatre, #visit) .grad { background-image: var(--grad); }
+[data-theme="light"] .spine-stage { background: radial-gradient(90% 60% at 50% 30%, #dceaff, var(--bg-2) 75%); }
+[data-theme="light"] .spine-svg :is(.gyri, .cord) { stroke: var(--cyan); }
+[data-theme="light"] .spine-svg .vert { stroke: var(--indigo); }
+[data-theme="light"] :is(.hotspot span, .region-readout) { background: var(--bg-3); border-color: var(--line); }
+[data-theme="light"] .disc-viz { background: radial-gradient(80% 70% at 50% 50%, #dae5fb, var(--bg-3)); }
+[data-theme="light"] .pain-bar i { background: var(--paper-2); }
+[data-theme="light"] .disc-viz[data-stage="0"] .pain-bar i:nth-child(1) { background: var(--success); }
+[data-theme="light"] .bring { background: linear-gradient(120deg, #e0f2ee, #e6edff); border: 1px solid var(--line); }
+[data-theme="light"] .review:hover { background: var(--bg); }
+[data-theme="light"] .day { background: var(--bg-2); }
+[data-theme="light"] .day.is-today { background: #e2f5f0; }
+[data-theme="light"] :is(.slot.none, .slot.closed) { border-color: var(--line); }
+[data-theme="light"] :is(.slot.a, .badge-a) { color: var(--violet); }
+[data-theme="light"] .slot.m { color: var(--cyan); }
+[data-theme="light"] :is(.chamber-state.is-open, .live-status.is-open .live-text b) { color: var(--success); }
+[data-theme="light"] .chamber-state.is-open::before,
+[data-theme="light"] .live-status.is-open .live-dot {
+  background: var(--success);
+  box-shadow: 0 0 10px rgb(22 114 63 / 0.25);
+}
+[data-theme="light"] .slot.is-live { box-shadow: 0 0 0 2px var(--success); }
+[data-theme="light"] .cta-inner { background: var(--bg-3); }
