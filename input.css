@@ -138,7 +138,8 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.02;
 .menu-toggle[aria-expanded="true"] i:first-child { transform: translateY(3.8px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] i:last-child { transform: translateY(-3.8px) rotate(-45deg); }
 @media (width < 560px) { .header-cta .btn { display: none; } .brand-text small { display: none; } }
-@media (width >= 1080px) { .nav { display: flex; } .menu-toggle { display: none; } }
+@media (width >= 1240px) { .nav { display: flex; } .menu-toggle { display: none; } }
+@media (width >= 1240px) and (width < 1400px) { .nav a { padding: 8px 11px; font-size: 0.84rem; } }
 
 .mobile-menu {
   position: fixed; inset: 0; z-index: 45; padding: 110px clamp(16px, 6vw, 48px) 32px; display: flex; flex-direction: column; gap: 24px;
@@ -249,11 +250,11 @@ h2 em { font-size: 1.08em; }
 .grid-bg { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask: radial-gradient(70% 60% at 50% 40%, #000, transparent); mask: radial-gradient(70% 60% at 50% 40%, #000, transparent); }
 
 /* light sections */
-#treatments, #theatre, #visit { background: var(--paper); color: var(--ink); }
-#treatments .eyebrow, #theatre .eyebrow, #visit .eyebrow { color: #0f8f80; }
-#treatments .grad, #theatre .grad, #visit .grad { background-image: linear-gradient(100deg, #0fb3a0, #4a5bff 60%, #8a4dff); }
-#treatments .link, #theatre .link, #visit .link { color: #0f8f80; }
-#treatments .lede, #theatre .lede { color: var(--muted-d); }
+#treatments, #theatre, #visit, #operations, #journey, #career { background: var(--paper); color: var(--ink); }
+#treatments .eyebrow, #theatre .eyebrow, #visit .eyebrow, #operations .eyebrow, #journey .eyebrow, #career .eyebrow { color: #0f8f80; }
+#treatments .grad, #theatre .grad, #visit .grad, #operations .grad, #journey .grad, #career .grad { background-image: linear-gradient(100deg, #0fb3a0, #4a5bff 60%, #8a4dff); }
+#treatments .link, #theatre .link, #visit .link, #operations .link, #journey .link, #career .link { color: #0f8f80; }
+#treatments .lede, #theatre .lede, #career .lede, #journey .fine, #career .timeline span { color: var(--muted-d); }
 
 /* ---------- explorer ---------- */
 .explorer { display: grid; gap: 28px; }
@@ -852,8 +853,8 @@ html, body { overflow-x: clip; }
   [data-theme="light"] .page-hero-video { grid-area: 2 / 1; aspect-ratio: 16 / 10; }
   [data-theme="light"] .page-title { font-size: clamp(2.25rem, 10vw, 3.5rem); }
 }
-[data-theme="light"] :is(#treatments, #theatre, #visit) :is(.eyebrow, .link, .card-ico) { color: var(--cyan); }
-[data-theme="light"] :is(#treatments, #theatre, #visit) .grad { background-image: var(--grad); }
+[data-theme="light"] :is(#treatments, #theatre, #visit, #operations, #journey, #career) :is(.eyebrow, .link, .card-ico) { color: var(--cyan); }
+[data-theme="light"] :is(#treatments, #theatre, #visit, #operations, #journey, #career) .grad { background-image: var(--grad); }
 [data-theme="light"] .spine-stage { background: radial-gradient(90% 60% at 50% 30%, #dceaff, var(--bg-2) 75%); }
 [data-theme="light"] .spine-svg :is(.gyri, .cord) { stroke: var(--cyan); }
 [data-theme="light"] .spine-svg .vert { stroke: var(--indigo); }
@@ -876,3 +877,19 @@ html, body { overflow-x: clip; }
 }
 [data-theme="light"] .slot.is-live { box-shadow: 0 0 0 2px var(--success); }
 [data-theme="light"] .cta-inner { background: var(--bg-3); }
+
+/* ---------- operations / achievements / reviews pages ---------- */
+@media (width >= 1000px) { .cards-3 { grid-template-columns: repeat(3, 1fr); } }
+.page-note { margin-top: 24px; }
+.page-actions { margin-top: 28px; }
+.review-grid { display: grid; gap: 18px; }
+@media (width >= 700px) { .review-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (width >= 1040px) { .review-grid { grid-template-columns: repeat(3, 1fr); } }
+.review-grid .review { width: auto; }
+#career .timeline::before { background: linear-gradient(#0fb3a0, #4a5bff, transparent); }
+#career .timeline li::before { background: var(--paper); border-color: #0fb3a0; box-shadow: none; }
+.ach-photo { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line); aspect-ratio: 4 / 3; }
+.ach-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.ach-photo:hover img { transform: scale(1.04); }
+.ach-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgb(7 11 22 / 0.65); color: #fff; backdrop-filter: blur(8px); font-size: 0.66rem; }
+#highlights .explore-card { min-height: 0; }
