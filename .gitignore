@@ -4,3 +4,6 @@ _v1/
 .vercel/
 
 .vercel
+
+video/*.MOV
+video/WhatsApp*
